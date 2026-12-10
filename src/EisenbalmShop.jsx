@@ -727,7 +727,7 @@ export default function EisenbalmShop() {
         <div className="max-w-7xl mx-auto px-6 lg:px-12">
           <div className="flex justify-between items-center h-20">
             <div className="flex items-center space-x-12">
-              <Link to="/" className="font-mono text-base sm:text-lg font-bold tracking-[0.12em] text-ink transition-opacity duration-300 hover:opacity-70">
+              <Link to="/" className="font-mono text-sm sm:text-lg font-bold tracking-[0.08em] sm:tracking-[0.12em] whitespace-nowrap text-ink transition-opacity duration-300 hover:opacity-70">
                 JESSE A. EISENBALM
               </Link>
               <div className="hidden lg:flex space-x-8">
