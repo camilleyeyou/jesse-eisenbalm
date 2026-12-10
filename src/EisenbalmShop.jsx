@@ -1,8 +1,22 @@
 import React, { useState, useEffect, useCallback, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
-import { ShoppingCart, Menu, X, ChevronRight, CheckCircle } from 'lucide-react';
+import { ShoppingCart, Menu, X, ChevronRight, CheckCircle, FlaskConical, HeartHandshake, Gem, Hexagon, Sun, Feather, Hash, Octagon, Wind } from 'lucide-react';
 import LipBalmIcon from './LipBalmIcon';
+import { Honeycomb, DesertScene, NightDesert, DuneEdge } from './DesertArt';
+
+const navLinkClass = "font-mono text-xs tracking-[0.18em] text-ink/60 hover:text-ink transition-all duration-300 luxury-focus relative group";
+const navUnderlineClass = "absolute -bottom-1 left-0 w-0 h-px bg-ink transition-all duration-300 group-hover:w-full";
+
+/* Hexagonal outline that frames a small icon. */
+const HexBadge = ({ children, className = '' }) => (
+  <span className={`relative inline-flex items-center justify-center w-14 h-16 ${className}`}>
+    <svg viewBox="0 0 56 64" className="absolute inset-0 w-full h-full" aria-hidden="true" focusable="false">
+      <polygon points="28,1 55,16.5 55,47.5 28,63 1,47.5 1,16.5" fill="none" stroke="currentColor" strokeWidth="1.2" strokeLinejoin="round" />
+    </svg>
+    <span className="relative inline-flex">{children}</span>
+  </span>
+);
 
 export default function EisenbalmShop() {
   const [cart, setCart] = useState([]);
@@ -13,7 +27,6 @@ export default function EisenbalmShop() {
   const scrollYRef = useRef(0);
   const [email, setEmail] = useState('');
   const [newsletterStatus, setNewsletterStatus] = useState('');
-  const [videoLoaded, setVideoLoaded] = useState(false);
   const [showSuccessModal, setShowSuccessModal] = useState(false);
   const [orderDetails, setOrderDetails] = useState(null);
   // eslint-disable-next-line no-unused-vars
@@ -21,7 +34,6 @@ export default function EisenbalmShop() {
   const [isPageReady, setIsPageReady] = useState(true);
   const [latestPosts, setLatestPosts] = useState([]);
   const [postsLoading, setPostsLoading] = useState(true);
-  const heroVideoRef = useRef(null);
 
 
   const verifyPayment = useCallback(async (sessionId) => {
@@ -63,15 +75,6 @@ export default function EisenbalmShop() {
     }
   }, [verifyPayment]);
 
-
-  // If the video is already cached/loaded before React mounts (iOS Safari),
-  // the loadeddata/canplaythrough events won't fire. Check readyState on mount.
-  useEffect(() => {
-    const video = heroVideoRef.current;
-    if (video && video.readyState >= 2) {
-      setVideoLoaded(true);
-    }
-  }, []);
 
   useEffect(() => {
     const html = document.documentElement;
@@ -179,9 +182,9 @@ export default function EisenbalmShop() {
       subtitle: "The Original",
       price: 8.99,
       images: [
+       "/images/products/tubes-trio.webp",
        "/images/products/eisenbalm-1.webp",
-       "/images/products/eisenbalm-2.webp",
-       "/images/products/eisenbalm-3.webp"
+       "/images/products/eisenbalm-2.webp"
       ],
       description: "Limited Edition. Release 001. Hand numbered. Clinically formulated for Hyper-Arid Social Desiccation.",
       features: ["Petrolatum-free epidermal lipid repair", "Clinically dry humor, clinically moist lips", "Prescribed by no doctors whatsoever", "May cause involuntary self-awareness", "100% of proceeds go to charity"],
@@ -459,7 +462,7 @@ export default function EisenbalmShop() {
         .image-reveal::after {
           content: '';
           position: absolute; inset: 0;
-          background: #000;
+          background: #F3ECE0;
           transform: scaleX(1);
           -webkit-transform: scaleX(1);
           transform-origin: left;
@@ -720,41 +723,41 @@ export default function EisenbalmShop() {
       )}
 
       {/* Navigation */}
-      <nav className="bg-white border-b border-gray-100 sticky top-0 z-50 backdrop-blur-md bg-white/95" role="navigation" aria-label="Main navigation">
+      <nav className="border-b border-ink/10 sticky top-0 z-50 backdrop-blur-md bg-cream/90" role="navigation" aria-label="Main navigation">
         <div className="max-w-7xl mx-auto px-6 lg:px-12">
           <div className="flex justify-between items-center h-20">
             <div className="flex items-center space-x-12">
-              <Link to="/" className="text-2xl font-bold tracking-[0.2em] transition-all duration-300 hover:tracking-[0.25em]">
+              <Link to="/" className="font-mono text-base sm:text-lg font-bold tracking-[0.12em] text-ink transition-opacity duration-300 hover:opacity-70">
                 JESSE A. EISENBALM
               </Link>
               <div className="hidden lg:flex space-x-8">
-                <a href="#product" className="text-sm tracking-[0.15em] text-gray-500 hover:text-black transition-all duration-300 luxury-focus relative group">
+                <a href="#product" className={navLinkClass}>
                   PRODUCT
-                  <span className="absolute bottom-0 left-0 w-0 h-px bg-black transition-all duration-300 group-hover:w-full"></span>
+                  <span className={navUnderlineClass}></span>
                 </a>
-                <Link to="/about" className="text-sm tracking-[0.15em] text-gray-500 hover:text-black transition-all duration-300 luxury-focus relative group">
+                <Link to="/about" className={navLinkClass}>
                   ABOUT
-                  <span className="absolute bottom-0 left-0 w-0 h-px bg-black transition-all duration-300 group-hover:w-full"></span>
+                  <span className={navUnderlineClass}></span>
                 </Link>
-                <a href="#philosophy" className="text-sm tracking-[0.15em] text-gray-500 hover:text-black transition-all duration-300 luxury-focus relative group">
+                <a href="#philosophy" className={navLinkClass}>
                   PHILOSOPHY
-                  <span className="absolute bottom-0 left-0 w-0 h-px bg-black transition-all duration-300 group-hover:w-full"></span>
+                  <span className={navUnderlineClass}></span>
                 </a>
-                <a href="/blog" className="text-sm tracking-[0.15em] text-gray-500 hover:text-black transition-all duration-300 luxury-focus relative group">
+                <a href="/blog" className={navLinkClass}>
                   JOURNAL
-                  <span className="absolute bottom-0 left-0 w-0 h-px bg-black transition-all duration-300 group-hover:w-full"></span>
+                  <span className={navUnderlineClass}></span>
                 </a>
-                <a href="#contact" className="text-sm tracking-[0.15em] text-gray-500 hover:text-black transition-all duration-300 luxury-focus relative group">
+                <a href="#contact" className={navLinkClass}>
                   CONTACT
-                  <span className="absolute bottom-0 left-0 w-0 h-px bg-black transition-all duration-300 group-hover:w-full"></span>
+                  <span className={navUnderlineClass}></span>
                 </a>
-                <Link to="/faq" className="text-sm tracking-[0.15em] text-gray-500 hover:text-black transition-all duration-300 luxury-focus relative group">
+                <Link to="/faq" className={navLinkClass}>
                   FAQ
-                  <span className="absolute bottom-0 left-0 w-0 h-px bg-black transition-all duration-300 group-hover:w-full"></span>
+                  <span className={navUnderlineClass}></span>
                 </Link>
-                <Link to="/privacy-policy" className="text-sm tracking-[0.15em] text-gray-500 hover:text-black transition-all duration-300 luxury-focus relative group">
+                <Link to="/privacy-policy" className={navLinkClass}>
                   PRIVACY
-                  <span className="absolute bottom-0 left-0 w-0 h-px bg-black transition-all duration-300 group-hover:w-full"></span>
+                  <span className={navUnderlineClass}></span>
                 </Link>
               </div>
             </div>
@@ -762,12 +765,12 @@ export default function EisenbalmShop() {
             <div className="flex items-center space-x-6">
               <button
                 onClick={() => setIsCartOpen(!isCartOpen)}
-                className="relative p-3 -mr-3 text-gray-600 hover:text-black transition-all duration-300 luxury-focus"
+                className="relative p-3 -mr-3 text-ink/70 hover:text-ink transition-all duration-300 luxury-focus"
                 aria-label="Shopping cart"
               >
                 <ShoppingCart size={20} strokeWidth={1.5} />
                 {cartItemCount > 0 && (
-                  <span className="absolute top-1 right-1 bg-black text-white text-xs rounded-full w-5 h-5 flex items-center justify-center font-light">
+                  <span className="absolute top-1 right-1 bg-ink text-cream text-xs rounded-full w-5 h-5 flex items-center justify-center font-light">
                     {cartItemCount}
                   </span>
                 )}
@@ -787,153 +790,167 @@ export default function EisenbalmShop() {
 
         {/* Mobile Menu */}
         {isMobileMenuOpen && (
-          <div className="lg:hidden bg-white border-t border-gray-100 fade-in">
-            <div className="px-6 py-6 space-y-6">
-              <a href="#product" className="block text-sm tracking-[0.15em] text-gray-600 hover:text-black transition-colors" onClick={() => setIsMobileMenuOpen(false)}>PRODUCT</a>
-              <Link to="/about" className="block text-sm tracking-[0.15em] text-gray-600 hover:text-black transition-colors" onClick={() => setIsMobileMenuOpen(false)}>ABOUT</Link>
-              <a href="#philosophy" className="block text-sm tracking-[0.15em] text-gray-600 hover:text-black transition-colors" onClick={() => setIsMobileMenuOpen(false)}>PHILOSOPHY</a>
-              <a href="/blog" className="block text-sm tracking-[0.15em] text-gray-600 hover:text-black transition-colors" onClick={() => setIsMobileMenuOpen(false)}>JOURNAL</a>
-              <a href="#contact" className="block text-sm tracking-[0.15em] text-gray-600 hover:text-black transition-colors" onClick={() => setIsMobileMenuOpen(false)}>CONTACT</a>
-              <Link to="/faq" className="block text-sm tracking-[0.15em] text-gray-600 hover:text-black transition-colors" onClick={() => setIsMobileMenuOpen(false)}>FAQ</Link>
-              <Link to="/privacy-policy" className="block text-sm tracking-[0.15em] text-gray-600 hover:text-black transition-colors" onClick={() => setIsMobileMenuOpen(false)}>PRIVACY</Link>
+          <div className="lg:hidden bg-cream border-t border-ink/10 fade-in">
+            <div className="px-6 py-6 space-y-6 font-mono">
+              <a href="#product" className="block text-sm tracking-[0.15em] text-ink/70 hover:text-ink transition-colors" onClick={() => setIsMobileMenuOpen(false)}>PRODUCT</a>
+              <Link to="/about" className="block text-sm tracking-[0.15em] text-ink/70 hover:text-ink transition-colors" onClick={() => setIsMobileMenuOpen(false)}>ABOUT</Link>
+              <a href="#philosophy" className="block text-sm tracking-[0.15em] text-ink/70 hover:text-ink transition-colors" onClick={() => setIsMobileMenuOpen(false)}>PHILOSOPHY</a>
+              <a href="/blog" className="block text-sm tracking-[0.15em] text-ink/70 hover:text-ink transition-colors" onClick={() => setIsMobileMenuOpen(false)}>JOURNAL</a>
+              <a href="#contact" className="block text-sm tracking-[0.15em] text-ink/70 hover:text-ink transition-colors" onClick={() => setIsMobileMenuOpen(false)}>CONTACT</a>
+              <Link to="/faq" className="block text-sm tracking-[0.15em] text-ink/70 hover:text-ink transition-colors" onClick={() => setIsMobileMenuOpen(false)}>FAQ</Link>
+              <Link to="/privacy-policy" className="block text-sm tracking-[0.15em] text-ink/70 hover:text-ink transition-colors" onClick={() => setIsMobileMenuOpen(false)}>PRIVACY</Link>
             </div>
           </div>
         )}
       </nav>
 
       {/* Hero Section */}
-      <section className="relative h-screen overflow-hidden flex items-center justify-center bg-black" role="banner">
-        <div className="absolute inset-0 w-full h-full">
-          <video
-            ref={heroVideoRef}
-            autoPlay
-            loop
-            muted
-            playsInline
-            preload="metadata"
-            className={`absolute w-full h-full object-cover hero-video ${videoLoaded ? 'loaded' : ''}`}
-            onLoadedData={() => setVideoLoaded(true)}
-            onCanPlayThrough={() => {
-              setVideoLoaded(true);
-            }}
-            poster="/images/hero-poster.jpg"
-          >
-            <source src="/videos/hero-background.mp4" type="video/mp4" />
-            Your browser does not support the video tag.
-          </video>
-          <div className="absolute inset-0 bg-black/60"></div>
-        </div>
+      <section className="relative overflow-hidden bg-cream" role="banner">
+        <Honeycomb cols={7} rows={6} r={44} className="pointer-events-none absolute -left-28 -bottom-32 w-[620px] text-ink/[0.07]" />
 
-        <div className="relative z-10 max-w-5xl mx-auto text-center px-6">
-          <h1 className="text-6xl md:text-8xl lg:text-9xl font-black text-white mb-6 tracking-tight leading-[0.9]">
-            Are These<br />
-            My Real Lips?
-          </h1>
+        <div className="relative max-w-7xl mx-auto px-6 lg:px-12 grid lg:grid-cols-12 gap-10 lg:gap-8 items-center lg:min-h-[calc(100vh-5rem)] pt-14 pb-20 lg:py-12">
+          <div className="lg:col-span-7 relative z-10">
+            <h1 className="je-rise text-[clamp(3.1rem,7vw,6.75rem)] leading-[0.95] text-ink mb-8">
+              Are These<br />
+              <span className="italic">My Real Lips?</span>
+            </h1>
 
-          <h2 className="text-2xl md:text-3xl text-white/90 mb-6 font-bold tracking-tight leading-tight">
-            Premium Beeswax Lip Balm — Release 001
-          </h2>
+            <h2 className="je-plain je-rise text-xl md:text-2xl text-ink/80 mb-7 font-medium tracking-tight leading-tight" style={{ animationDelay: '0.1s' }}>
+              Premium Beeswax Lip Balm — Release 001
+            </h2>
 
-          <div className="flex items-center justify-center gap-4 mb-8">
-            <span className="h-px w-12 bg-white/40"></span>
-            <p className="text-lg md:text-xl text-white font-bold tracking-[0.25em]">
-              STOP. BREATHE. BALM.
+            <div className="je-rise flex items-center gap-4 mb-8" style={{ animationDelay: '0.2s' }}>
+              <span className="h-px w-10 bg-ink/40"></span>
+              <p className="font-mono text-sm md:text-base text-ink font-bold tracking-[0.25em]">
+                STOP. BREATHE. BALM.
+              </p>
+              <span className="h-px w-10 bg-ink/40"></span>
+            </div>
+
+            <p className="je-rise text-lg md:text-xl text-ink/80 mb-10 max-w-lg font-normal leading-relaxed" style={{ animationDelay: '0.3s' }}>
+              We aren't selling chapstick. We're selling relief.
+              <br />
+              <span className="text-base text-ink/55">Limited Edition. Hand Numbered. 100% of proceeds go to charity.</span>
             </p>
-            <span className="h-px w-12 bg-white/40"></span>
+
+            <div className="je-rise flex flex-col sm:flex-row gap-4" style={{ animationDelay: '0.4s' }}>
+              <button
+                onClick={() => addToCart(products[0])}
+                className="luxury-button je-btn bg-ink text-cream px-10 py-4 text-sm font-bold tracking-[0.2em] hover:bg-brand-cyan hover:text-white transition-all inline-flex items-center justify-center group"
+              >
+                BUY NOW — $8.99
+                <ChevronRight size={16} className="ml-2 group-hover:translate-x-1 transition-transform" strokeWidth={2} />
+              </button>
+              <a href="#philosophy" className="je-btn px-10 py-4 text-sm font-bold tracking-[0.2em] text-ink border border-ink/30 hover:border-ink hover:bg-ink hover:text-cream transition-all inline-flex items-center justify-center">
+                THE RITUAL
+              </a>
+            </div>
           </div>
 
-          <p className="text-base md:text-lg text-white/70 mb-12 max-w-lg mx-auto font-normal leading-relaxed">
-            We aren't selling chapstick. We're selling relief.
-            <br />
-            <span className="text-white/50">Limited Edition. Hand Numbered. 100% of proceeds go to charity.</span>
-          </p>
+          <div className="lg:col-span-5 relative">
+            <div className="je-rise relative mx-auto w-full max-w-[400px] lg:max-w-[540px] aspect-square" style={{ animationDelay: '0.25s' }}>
+              <div className="absolute inset-[9%]" aria-hidden="true">
+                <div className="absolute inset-0 rounded-full bg-gradient-to-br from-[#F8D08A] via-[#EC9F52] to-[#C8622F]"></div>
+                <svg viewBox="0 0 200 200" className="je-sun-rays absolute -inset-[13%] w-[126%] h-[126%] text-terracotta/50">
+                  <circle cx="100" cy="100" r="98" fill="none" stroke="currentColor" strokeWidth="0.7" strokeDasharray="1 6" />
+                  <circle cx="100" cy="100" r="89" fill="none" stroke="currentColor" strokeWidth="0.5" strokeDasharray="8 10" />
+                </svg>
+              </div>
 
-          <div className="flex flex-col sm:flex-row justify-center gap-4 fade-in">
-            <button
-              onClick={() => addToCart(products[0])}
-              className="luxury-button bg-white text-black px-14 py-4 text-sm font-bold tracking-[0.2em] hover:bg-brand-cyan hover:text-white transition-all inline-flex items-center justify-center group"
-            >
-              BUY NOW — $8.99
-              <ChevronRight size={16} className="ml-2 group-hover:translate-x-1 transition-transform" strokeWidth={2} />
-            </button>
-            <a href="#philosophy" className="px-14 py-4 text-sm font-semibold tracking-[0.2em] text-white/80 hover:text-white border border-white/30 hover:border-white/60 transition-all inline-flex items-center justify-center">
-              THE RITUAL
-            </a>
+              <Honeycomb cols={3} rows={3} r={26} filled={[0, 4]} strokeWidth={1.5} className="absolute -bottom-8 -left-6 w-28 lg:w-36 text-honey-deep" />
+
+              <div className="absolute inset-0 scale-[1.12]">
+                <img
+                  src="/images/products/tube-cutout.webp"
+                  alt="Jesse A. Eisenbalm premium beeswax lip balm tube - Limited Edition Release 001"
+                  width={1100}
+                  height={1199}
+                  fetchPriority="high"
+                  className="je-float je-tube-shadow w-full h-full object-contain"
+                />
+              </div>
+
+            </div>
           </div>
         </div>
       </section>
 
       {/* Product Section */}
-      <section id="product" className="py-24 px-6 bg-white scroll-reveal scroll-snap-section">
+      <section id="product" className="relative py-24 lg:py-32 px-6 bg-paper scroll-reveal scroll-snap-section">
         <div className="max-w-7xl mx-auto">
-          <div className="grid md:grid-cols-2 gap-16 items-center">
+          <div className="grid md:grid-cols-2 gap-12 lg:gap-20 items-center">
             {products.map((product) => {
               const currentImage = selectedImage[product.id] || product.images[0];
               return (
                 <React.Fragment key={product.id}>
-                  <div className="order-2 md:order-1 scale-on-scroll">
-                    <div className="relative aspect-square bg-gray-50 mb-4 overflow-hidden image-reveal scroll-reveal">
-                      <img
-                        src={currentImage}
-                        alt="Jesse A. Eisenbalm premium beeswax lip balm tube - Limited Edition Release 001"
-                        width={1024}
-                        height={1536}
-                        className="w-full h-full object-cover transition-transform duration-700 hover:scale-105"
-                      />
-                    </div>
+                  <div className="order-2 md:order-1">
+                    <div className="flex flex-col-reverse lg:flex-row gap-4">
+                      <div className="flex lg:flex-col gap-3">
+                        {product.images.map((img, idx) => (
+                          <button
+                            key={idx}
+                            onClick={() => setSelectedImage({ ...selectedImage, [product.id]: img })}
+                            className={`w-20 h-20 bg-cream overflow-hidden border transition-all duration-300 luxury-focus ${
+                              currentImage === img ? 'border-ink' : 'border-transparent opacity-60 hover:opacity-100'
+                            }`}
+                            aria-label={`View product image ${idx + 1}`}
+                          >
+                            <img src={img} alt={`Jesse A. Eisenbalm lip balm - angle ${idx + 1} of 3`} width={80} height={80} loading="lazy" className="w-full h-full object-cover" />
+                          </button>
+                        ))}
+                      </div>
 
-                    <div className="flex space-x-3">
-                      {product.images.map((img, idx) => (
-                        <button
-                          key={idx}
-                          onClick={() => setSelectedImage({ ...selectedImage, [product.id]: img })}
-                          className={`w-20 h-20 bg-gray-50 overflow-hidden border-2 transition-all duration-300 clip-reveal scroll-reveal ${
-                            currentImage === img ? 'border-black scale-95' : 'border-transparent hover:border-gray-300'
-                          }`}
-                          style={{ transitionDelay: `${idx * 0.1}s` }}
-                          aria-label={`View product image ${idx + 1}`}
-                        >
-                          <img src={img} alt={`Jesse A. Eisenbalm lip balm - angle ${idx + 1} of 3`} width={80} height={80} loading="lazy" className="w-full h-full object-cover" />
-                        </button>
-                      ))}
+                      <div className="relative flex-1 aspect-square bg-cream overflow-hidden image-reveal scroll-reveal">
+                        <img
+                          src={currentImage}
+                          alt="Jesse A. Eisenbalm premium beeswax lip balm tube - Limited Edition Release 001"
+                          width={1024}
+                          height={1024}
+                          className="w-full h-full object-cover transition-transform duration-700 hover:scale-105"
+                        />
+                      </div>
                     </div>
                   </div>
 
                   <div className="order-1 md:order-2">
-                    <div className="mb-8">
-                      <p className="text-xs tracking-widest text-brand-cyan font-bold mb-2">LIP CARE</p>
-                      <h2 className="text-4xl font-bold mb-2 tracking-tight">{product.name}</h2>
-                      <p className="text-xl text-gray-600 font-normal mb-6">{product.subtitle}</p>
-                      <p className="text-sm text-gray-500 mb-2">{product.volume}</p>
-                      <p className="text-3xl font-semibold mb-8">
-                        ${product.price}
-                      </p>
-                    </div>
-
-                    <div className="mb-8">
-                      <p className="text-base leading-relaxed text-gray-700 mb-6">
-                        {product.description}
-                      </p>
-                      <div className="space-y-2 mb-8">
-                        {product.features.map((feature, idx) => (
-                          <div key={idx} className="flex items-center text-sm text-gray-600">
-                            <span className="w-1 h-1 bg-black rounded-full mr-3"></span>
-                            {feature}
-                          </div>
-                        ))}
+                    <div className="relative bg-white border border-ink/15 p-8 lg:p-12 shadow-[0_40px_70px_-50px_rgba(21,18,14,0.45)]">
+                      <div className="mb-8 pb-8 border-b border-dashed border-ink/25">
+                        <p className="je-eyebrow mb-5">LIP CARE</p>
+                        <h2 className="je-label text-2xl lg:text-3xl text-ink mb-2">{product.name}</h2>
+                        <p className="font-display italic text-2xl text-ink/70 mb-6">{product.subtitle}</p>
+                        <div className="flex items-end justify-between gap-6">
+                          <p className="font-mono text-xs tracking-[0.12em] text-ink/60">{product.volume}</p>
+                          <p className="font-display text-5xl text-ink leading-none">
+                            ${product.price}
+                          </p>
+                        </div>
                       </div>
+
+                      <div className="mb-8">
+                        <p className="text-base leading-relaxed text-ink/80 mb-6">
+                          {product.description}
+                        </p>
+                        <div className="space-y-3">
+                          {product.features.map((feature, idx) => (
+                            <div key={idx} className="flex items-center text-sm text-ink/75">
+                              <span className="je-hex-dot mr-3"></span>
+                              {feature}
+                            </div>
+                          ))}
+                        </div>
+                      </div>
+
+                      <button
+                        onClick={() => addToCart(product)}
+                        className="luxury-button je-btn w-full bg-ink text-cream py-4 text-sm font-bold tracking-[0.2em] hover:bg-brand-cyan hover:text-white transition-all luxury-focus"
+                      >
+                        ADD TO CART
+                      </button>
+
+                      <p className="font-mono text-[11px] leading-relaxed text-center text-ink/55 mt-6 pt-6 border-t border-dashed border-ink/25">
+                        Prescription: Your lips are currently as parched as a concrete balcony in July.
+                      </p>
                     </div>
-
-                    <button
-                      onClick={() => addToCart(product)}
-                      className="luxury-button w-full bg-black text-white py-4 text-sm font-bold tracking-[0.2em] hover:bg-brand-cyan transition-all luxury-focus"
-                    >
-                      ADD TO CART
-                    </button>
-
-                    <p className="text-xs text-center text-gray-400 mt-4 italic tracking-wide">
-                      Prescription: Your lips are currently as parched as a concrete balcony in July.
-                    </p>
                   </div>
                 </React.Fragment>
               );
@@ -943,17 +960,17 @@ export default function EisenbalmShop() {
       </section>
 
       {/* From the Journal Section */}
-      <section id="journal" className="py-24 px-6 bg-white scroll-snap-section scroll-reveal">
+      <section id="journal" className="py-24 lg:py-32 px-6 bg-cream scroll-snap-section scroll-reveal">
         <div className="max-w-7xl mx-auto">
-          <div className="flex justify-between items-end mb-16">
+          <div className="flex justify-between items-end mb-14">
             <div>
-              <p className="text-xs tracking-[0.2em] text-brand-cyan font-bold mb-4">FROM THE JOURNAL</p>
-              <h2 className="text-4xl md:text-5xl font-bold tracking-tight">Latest Reads</h2>
-              <p className="text-lg text-gray-600 mt-4 max-w-xl">Thoughts on staying human in an increasingly automated world</p>
+              <p className="je-eyebrow mb-5">FROM THE JOURNAL</p>
+              <h2 className="text-5xl md:text-6xl text-ink">Latest Reads</h2>
+              <p className="text-lg text-ink/65 mt-4 max-w-xl">Thoughts on staying human in an increasingly automated world</p>
             </div>
             <Link
               to="/blog"
-              className="hidden md:inline-flex items-center text-sm tracking-[0.15em] text-gray-500 hover:text-black transition-colors gap-1.5"
+              className="hidden md:inline-flex items-center font-mono text-xs tracking-[0.2em] text-ink/70 hover:text-ink transition-colors gap-1.5 border-b border-ink/30 pb-1"
             >
               ALL POSTS <ChevronRight size={14} />
             </Link>
@@ -961,19 +978,19 @@ export default function EisenbalmShop() {
 
           {postsLoading ? (
             /* Skeleton */
-            <div className="grid md:grid-cols-3 gap-12">
+            <div className="grid md:grid-cols-3 gap-10">
               {[0,1,2].map(i => (
                 <div key={i} className="animate-pulse">
-                  <div className="aspect-[4/3] bg-gray-100 mb-6" />
-                  <div className="h-3 bg-gray-100 rounded w-1/3 mb-3" />
-                  <div className="h-5 bg-gray-100 rounded w-3/4 mb-3" />
-                  <div className="h-3 bg-gray-100 rounded w-full mb-2" />
-                  <div className="h-3 bg-gray-100 rounded w-4/5" />
+                  <div className="aspect-[4/3] bg-ink/10 mb-6" />
+                  <div className="h-3 bg-ink/10 rounded w-1/3 mb-3" />
+                  <div className="h-5 bg-ink/10 rounded w-3/4 mb-3" />
+                  <div className="h-3 bg-ink/10 rounded w-full mb-2" />
+                  <div className="h-3 bg-ink/10 rounded w-4/5" />
                 </div>
               ))}
             </div>
           ) : latestPosts.length > 0 ? (
-            <div className="grid md:grid-cols-3 gap-12">
+            <div className="grid md:grid-cols-3 gap-10">
               {latestPosts.map((post, idx) => (
                 <Link
                   key={post.id}
@@ -981,7 +998,7 @@ export default function EisenbalmShop() {
                   className="group clip-reveal scroll-reveal"
                   style={{ transitionDelay: `${idx * 0.15}s` }}
                 >
-                  <div className="relative aspect-[4/3] mb-6 overflow-hidden bg-gray-100">
+                  <div className="relative aspect-[4/3] mb-6 overflow-hidden bg-sand/40">
                     {post.cover_image ? (
                       <img
                         src={post.cover_image}
@@ -989,19 +1006,19 @@ export default function EisenbalmShop() {
                         className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
                       />
                     ) : (
-                      <div className="w-full h-full bg-gradient-to-br from-gray-100 to-gray-200 flex items-center justify-center">
-                        <span className="text-xs tracking-[0.2em] text-gray-400 uppercase">Journal</span>
+                      <div className="w-full h-full bg-gradient-to-br from-sand/40 to-sand flex items-center justify-center">
+                        <span className="font-mono text-xs tracking-[0.2em] text-ink/50 uppercase">Journal</span>
                       </div>
                     )}
                   </div>
                   {post.tags?.length > 0 && (
-                    <p className="text-xs tracking-[0.2em] text-gray-500 mb-3 uppercase">{post.tags[0]}</p>
+                    <p className="font-mono text-[11px] tracking-[0.2em] text-honey-deep mb-3 uppercase">{post.tags[0]}</p>
                   )}
-                  <h3 className="text-xl font-semibold mb-3 group-hover:text-gray-600 transition-colors leading-tight">{post.title}</h3>
+                  <h3 className="font-display text-2xl text-ink mb-3 leading-snug underline-offset-4 decoration-1 group-hover:underline">{post.title}</h3>
                   {post.excerpt && (
-                    <p className="text-sm text-gray-600 leading-relaxed mb-4 line-clamp-3">{post.excerpt}</p>
+                    <p className="text-sm text-ink/65 leading-relaxed mb-4 line-clamp-3">{post.excerpt}</p>
                   )}
-                  <p className="text-xs tracking-wide text-gray-400">
+                  <p className="font-mono text-[11px] tracking-wide text-ink/45">
                     {new Date(post.created_at).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })}
                   </p>
                 </Link>
@@ -1009,26 +1026,26 @@ export default function EisenbalmShop() {
             </div>
           ) : (
             /* No posts yet — keep visible placeholder */
-            <div className="grid md:grid-cols-3 gap-12">
+            <div className="grid md:grid-cols-3 gap-10">
               {[
-                { image: "/images/grid/image-1.webp", category: "PHILOSOPHY", title: "Why Rituals Matter in a Digital Age", excerpt: "In an era of automation and AI-generated everything, small acts of self-care become revolutionary." },
-                { image: "/images/grid/image-20.webp", category: "INGREDIENTS OF LIFE", title: "The Modern Memento Mori", excerpt: "Let's face it, you're going to die some day. Lip balm is the small ritual that walks you back home." },
-                { image: "https://images.unsplash.com/photo-1487260211189-670c54da558d?w=800&h=600&fit=crop", category: "CULTURE", title: "Stop. Breathe. Balm.", excerpt: "Three words. One ritual. A daily reminder that being human is enough." }
+                { scene: "saguaro", category: "PHILOSOPHY", title: "Why Rituals Matter in a Digital Age", excerpt: "In an era of automation and AI-generated everything, small acts of self-care become revolutionary." },
+                { scene: "night", category: "INGREDIENTS OF LIFE", title: "The Modern Memento Mori", excerpt: "Let's face it, you're going to die some day. Lip balm is the small ritual that walks you back home." },
+                { scene: "dawn", category: "CULTURE", title: "Stop. Breathe. Balm.", excerpt: "Three words. One ritual. A daily reminder that being human is enough." }
               ].map((post, idx) => (
                 <article key={idx} className="group clip-reveal scroll-reveal" style={{ transitionDelay: `${idx * 0.15}s` }}>
-                  <div className="relative aspect-[4/3] mb-6 overflow-hidden bg-gray-100">
-                    <img src={post.image} alt={post.title} className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" />
+                  <div className="relative aspect-[4/3] mb-6 overflow-hidden bg-sand/40">
+                    <DesertScene name={post.scene} className="w-full h-full transition-transform duration-700 group-hover:scale-105" />
                   </div>
-                  <p className="text-xs tracking-[0.2em] text-gray-500 mb-3">{post.category}</p>
-                  <h3 className="text-xl font-semibold mb-3 group-hover:text-gray-600 transition-colors leading-tight">{post.title}</h3>
-                  <p className="text-sm text-gray-600 leading-relaxed mb-4">{post.excerpt}</p>
+                  <p className="font-mono text-[11px] tracking-[0.2em] text-honey-deep mb-3">{post.category}</p>
+                  <h3 className="font-display text-2xl text-ink mb-3 leading-snug">{post.title}</h3>
+                  <p className="text-sm text-ink/65 leading-relaxed mb-4">{post.excerpt}</p>
                 </article>
               ))}
             </div>
           )}
 
           <div className="text-center mt-12 lg:hidden">
-            <Link to="/blog" className="text-sm tracking-[0.15em] text-gray-500 hover:text-black transition-colors">
+            <Link to="/blog" className="font-mono text-xs tracking-[0.2em] text-ink/70 hover:text-ink transition-colors">
               VIEW ALL POSTS →
             </Link>
           </div>
@@ -1036,42 +1053,47 @@ export default function EisenbalmShop() {
       </section>
 
       {/* Product Benefits Section */}
-      <section className="py-24 px-6 bg-black text-white scroll-snap-section scroll-reveal">
-        <div className="max-w-6xl mx-auto">
-          <div className="text-center mb-16">
-            <p className="text-xs tracking-[0.2em] text-brand-cyan font-bold mb-4">WHY JESSE A. EISENBALM</p>
-            <h2 className="text-4xl md:text-5xl font-bold mb-6 tracking-tight">What Sets Us Apart</h2>
-            <p className="text-lg text-gray-400 max-w-2xl mx-auto">Dry heat. Moist lips. We solved the equation so you don't have to.</p>
+      <section className="relative py-24 lg:py-32 px-6 bg-ink text-cream scroll-snap-section scroll-reveal overflow-hidden">
+        <Honeycomb cols={6} rows={5} r={46} className="pointer-events-none absolute -right-24 -top-24 w-[560px] text-cream/[0.06]" />
+        <div className="relative max-w-6xl mx-auto">
+          <div className="text-center mb-16 lg:mb-20">
+            <p className="je-eyebrow je-eyebrow--light mb-5">WHY JESSE A. EISENBALM</p>
+            <h2 className="text-5xl md:text-6xl mb-6">What Sets Us Apart</h2>
+            <p className="text-lg text-cream/60 max-w-2xl mx-auto">Dry heat. Moist lips. We solved the equation so you don't have to.</p>
           </div>
 
-          <div className="grid md:grid-cols-3 gap-12">
+          <div className="grid md:grid-cols-3 border-t border-cream/15">
             {[
               {
                 title: "Epidermal Lipid Repair",
                 description: "Petrolatum-free. Paraben-free. Petroleum-free. Existential-dread-free. Our beeswax formula forms a bio-compatible barrier against transepidermal water loss — and the cold, dry air of corporate indifference.",
-                detail: "The Science"
+                detail: "The Science",
+                Icon: FlaskConical
               },
               {
                 title: "100% Charity Proceeds",
                 description: "We removed profit incentives entirely. Every dollar goes to charity. This means every formulation decision prioritizes your lip health over shareholder anxiety. You're welcome.",
-                detail: "The Mission"
+                detail: "The Mission",
+                Icon: HeartHandshake
               },
               {
                 title: "Hand Numbered. Collectible.",
                 description: "Release 001 is individually numbered for verifiable authenticity. You're not buying commodity product — you're acquiring a numbered edition of thoughtfully over-engineered lip care.",
-                detail: "The Flex"
+                detail: "The Flex",
+                Icon: Gem
               }
             ].map((benefit, idx) => (
               <div
                 key={idx}
-                className="clip-reveal scroll-reveal"
+                className="scroll-reveal pt-10 pb-4 md:px-10 md:first:pl-0 md:last:pr-0 border-b md:border-b-0 md:border-l md:first:border-l-0 border-cream/15"
                 style={{ transitionDelay: `${idx * 0.1}s` }}
               >
-                <div className="mb-6">
-                  <p className="text-xs tracking-[0.2em] text-gray-500 mb-4">{benefit.detail}</p>
-                  <h3 className="text-xl font-semibold tracking-tight mb-4">{benefit.title}</h3>
-                  <p className="text-lg font-normal leading-relaxed text-gray-300">{benefit.description}</p>
-                </div>
+                <HexBadge className="text-honey mb-8">
+                  <benefit.Icon size={20} strokeWidth={1.4} aria-hidden="true" />
+                </HexBadge>
+                <p className="font-mono text-[11px] tracking-[0.24em] text-honey mb-4">{benefit.detail}</p>
+                <h3 className="font-display text-3xl leading-tight mb-5">{benefit.title}</h3>
+                <p className="text-base font-normal leading-relaxed text-cream/70">{benefit.description}</p>
               </div>
             ))}
           </div>
@@ -1079,20 +1101,21 @@ export default function EisenbalmShop() {
       </section>
 
       {/* Newsletter Section */}
-      <section className="py-24 px-6 bg-gradient-to-br from-brand-beige/40 to-white scroll-snap-section scroll-reveal">
-        <div className="max-w-4xl mx-auto text-center">
-          <div className="mb-8">
-            <p className="text-xs tracking-[0.2em] text-brand-cyan font-bold mb-4">STAY HUMAN</p>
-            <h2 className="text-4xl md:text-6xl font-bold mb-6 tracking-tight">Get Diagnosed</h2>
-            <p className="text-lg text-gray-600 leading-relaxed max-w-2xl mx-auto mb-4">
+      <section className="relative pt-24 lg:pt-32 pb-40 lg:pb-48 px-6 bg-sand scroll-snap-section scroll-reveal overflow-hidden">
+        <DuneEdge className="pointer-events-none absolute bottom-0 left-0 w-full h-24 lg:h-32 text-[#D9B37E]" />
+        <div className="relative max-w-4xl mx-auto text-center">
+          <div className="mb-10">
+            <p className="je-eyebrow mb-5">STAY HUMAN</p>
+            <h2 className="text-5xl md:text-7xl text-ink mb-6">Get Diagnosed</h2>
+            <p className="text-lg text-ink/75 leading-relaxed max-w-2xl mx-auto mb-4">
                Subscribe for early access to new releases, unsolicited lip care advice, and the occasional existential dispatch from the desert.
             </p>
-            <p className="text-base text-gray-500">
+            <p className="text-base text-ink/60">
               Your lips are currently as parched as your last attempt at small talk. We can help with one of those.
             </p>
           </div>
 
-          <form onSubmit={handleNewsletterSubmit} className="max-w-md mx-auto mb-6">
+          <form onSubmit={handleNewsletterSubmit} className="max-w-lg mx-auto mb-6">
             <div className="flex gap-3 flex-col sm:flex-row">
               <input
                 type="email"
@@ -1100,60 +1123,44 @@ export default function EisenbalmShop() {
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="Enter your email address"
                 required
-                className="flex-1 px-6 py-4 border border-gray-300 focus:border-black focus:outline-none transition-colors text-sm tracking-wide luxury-focus"
+                className="je-btn flex-1 px-7 py-4 bg-paper border border-ink/20 focus:border-ink focus:outline-none transition-colors text-sm tracking-wide luxury-focus placeholder:text-ink/45"
               />
               <button
                 type="submit"
-                className="luxury-button bg-black text-white px-8 py-4 text-sm tracking-[0.2em] hover:bg-gray-900 transition-all luxury-focus whitespace-nowrap"
+                className="luxury-button je-btn bg-ink text-cream px-9 py-4 text-sm font-bold tracking-[0.2em] hover:bg-brand-cyan hover:text-white transition-all luxury-focus whitespace-nowrap"
               >
                 SUBSCRIBE
               </button>
             </div>
             {newsletterStatus === 'success' && (
-              <p className="text-sm text-green-600 mt-4 fade-in">✓ Welcome to the movement. Check your inbox for confirmation.</p>
+              <p className="text-sm text-green-800 mt-4 fade-in">✓ Welcome to the movement. Check your inbox for confirmation.</p>
             )}
           </form>
 
-          <p className="text-xs text-gray-500 leading-relaxed">
+          <p className="text-xs text-ink/55 leading-relaxed">
             By subscribing, you agree to receive marketing emails. Unsubscribe anytime with one click.
           </p>
         </div>
       </section>
 
       {/* Hexagonal Campaign Grid */}
-      <section className="py-24 px-6 bg-white scroll-snap-section scroll-reveal overflow-hidden">
+      <section className="py-24 lg:py-32 px-6 bg-paper scroll-snap-section scroll-reveal overflow-hidden">
         <div className="max-w-7xl mx-auto">
           <div className="text-center mb-16">
-            <p className="text-xs tracking-[0.2em] text-brand-cyan font-bold mb-4">THE CAMPAIGN</p>
-            <h2 className="text-4xl md:text-5xl font-bold mb-6 tracking-tight">Official Sponsor of the Desert.</h2>
-            <p className="text-lg text-gray-600 max-w-2xl mx-auto">We took the driest brand on earth to the thirstiest place on earth. From 12 units to 120,000.</p>
+            <p className="je-eyebrow mb-5">THE CAMPAIGN</p>
+            <h2 className="text-5xl md:text-6xl text-ink mb-6">Official Sponsor of the Desert.</h2>
+            <p className="text-lg text-ink/65 max-w-2xl mx-auto">We took the driest brand on earth to the thirstiest place on earth. From 12 units to 120,000.</p>
           </div>
 
           <div className="hex-grid scroll-reveal">
-            {[
-              { src: "/images/grid/image-1.webp", alt: "Business professional applying Jesse A. Eisenbalm during a conference call" },
-              { src: "/images/grid/image-2.webp", alt: "Startup team pausing for a Stop Breathe Balm moment - AI Pitch v9.0" },
-              { src: "/images/grid/image-3.webp", alt: "Executive applying lip balm as a mindful ritual at his desk" },
-              { src: "/images/grid/image-4.webp", alt: "Professional woman using Jesse A. Eisenbalm in the office" },
-              { src: "/images/grid/image-5.webp", alt: "Woman applying Jesse A. Eisenbalm - elevate your presence" },
-              { src: "/images/grid/image-6.webp", alt: "Late night performance review - Stop Breathe Balm ritual" },
-              { src: "/images/grid/image-7.webp", alt: "Smiling professional with Jesse A. Eisenbalm - elevate your presence" },
-              { src: "/images/grid/image-8.webp", alt: "Stop Breathe Apply - Your humanity is your greatest asset - Elevate your presence" },
-            ].map((img, idx) => (
+            {["dawn", "tube", "mesa", "bee", "comb", "heat", "saguaro", "night"].map((scene, idx) => (
               <div
-                key={idx}
+                key={scene}
                 className="hex-item group"
                 style={{ animationDelay: `${idx * 0.08}s` }}
               >
                 <div className="hex-shape">
-                  <img
-                    src={img.src}
-                    alt={img.alt}
-                    width={800}
-                    height={800}
-                    loading="lazy"
-                    className="hex-img transition-transform duration-500 group-hover:scale-110"
-                  />
+                  <DesertScene name={scene} className="hex-img transition-transform duration-700 group-hover:scale-110" />
                 </div>
               </div>
             ))}
@@ -1164,7 +1171,7 @@ export default function EisenbalmShop() {
               href="https://www.linkedin.com/company/108396769/"
               target="_blank"
               rel="noopener noreferrer"
-              className="luxury-button inline-block border-2 border-black text-black px-8 py-3 text-sm font-bold tracking-[0.2em] hover:bg-brand-cyan hover:text-white hover:border-brand-cyan transition-all luxury-focus"
+              className="luxury-button je-btn inline-block border border-ink text-ink px-10 py-4 text-sm font-bold tracking-[0.2em] hover:bg-brand-cyan hover:text-white hover:border-brand-cyan transition-all luxury-focus"
             >
               FOLLOW US
             </a>
@@ -1173,32 +1180,34 @@ export default function EisenbalmShop() {
       </section>
 
       {/* Features Section */}
-      <section className="py-24 px-6 bg-brand-beige/30 scroll-snap-section scroll-reveal">
+      <section className="py-24 lg:py-32 px-6 bg-cream scroll-snap-section scroll-reveal">
         <div className="max-w-7xl mx-auto">
           <div className="text-center mb-16">
             <div className="flex justify-center mb-6">
-              <LipBalmIcon size={64} className="opacity-80" />
+              <LipBalmIcon size={64} className="opacity-90" />
             </div>
-            <p className="text-xs tracking-[0.2em] text-brand-cyan font-bold mb-4">WHY CHOOSE US</p>
-            <h2 className="text-4xl md:text-5xl font-bold mb-6 tracking-tight">Engineered for Biology.</h2>
-            <p className="text-lg text-gray-600 max-w-2xl mx-auto">Humans design for vibes. We designed for your actual lips.</p>
+            <p className="je-eyebrow mb-5">WHY CHOOSE US</p>
+            <h2 className="text-5xl md:text-6xl text-ink mb-6">Engineered for Biology.</h2>
+            <p className="text-lg text-ink/65 max-w-2xl mx-auto">Humans design for vibes. We designed for your actual lips.</p>
           </div>
 
-          <div className="grid md:grid-cols-4 gap-8">
+          <div className="grid sm:grid-cols-2 lg:grid-cols-4 border-t border-l border-ink/15">
             {[
-              { icon: "🌿", title: "Pure Beeswax", desc: "No petroleum. No parabens. No synthetic fragrances. Just beeswax and the faint scent of moral superiority." },
-              { icon: "🏜️", title: "Desert Tested", desc: "Formulated for xeric environments. Also works in offices with aggressive air conditioning." },
-              { icon: "📍", title: "Ethically Made", desc: "100% cruelty-free. No animals were harmed. Several marketing interns were mildly inconvenienced." },
-              { icon: "✨", title: "Hand Numbered", desc: "Each tube is individually numbered. Because your lips deserve a serial number, apparently." }
+              { Icon: Hexagon, title: "Pure Beeswax", desc: "No petroleum. No parabens. No synthetic fragrances. Just beeswax and the faint scent of moral superiority." },
+              { Icon: Sun, title: "Desert Tested", desc: "Formulated for xeric environments. Also works in offices with aggressive air conditioning." },
+              { Icon: Feather, title: "Ethically Made", desc: "100% cruelty-free. No animals were harmed. Several marketing interns were mildly inconvenienced." },
+              { Icon: Hash, title: "Hand Numbered", desc: "Each tube is individually numbered. Because your lips deserve a serial number, apparently." }
             ].map((feature, idx) => (
               <div
                 key={idx}
-                className="text-center p-8 bg-white hover:shadow-lg transition-all duration-500 luxury-hover clip-reveal scroll-reveal"
+                className="group p-8 lg:p-10 border-r border-b border-ink/15 bg-cream hover:bg-white transition-colors duration-500 scroll-reveal"
                 style={{ transitionDelay: `${idx * 0.1}s` }}
               >
-                <div className="text-5xl mb-4">{feature.icon}</div>
-                <h3 className="text-lg font-semibold mb-3 tracking-wide">{feature.title}</h3>
-                <p className="text-sm text-gray-600 leading-relaxed">{feature.desc}</p>
+                <HexBadge className="text-ink mb-8 transition-colors duration-500 group-hover:text-honey">
+                  <feature.Icon size={20} strokeWidth={1.4} aria-hidden="true" />
+                </HexBadge>
+                <h3 className="font-display text-2xl text-ink mb-3">{feature.title}</h3>
+                <p className="text-sm text-ink/65 leading-relaxed">{feature.desc}</p>
               </div>
             ))}
           </div>
@@ -1206,67 +1215,55 @@ export default function EisenbalmShop() {
       </section>
 
       {/* Philosophy Section */}
-      <section id="philosophy" className="py-24 px-6 relative overflow-hidden scroll-snap-section min-h-screen flex items-center">
-        <div className="absolute inset-0 z-0">
-          <div
-            className="absolute inset-0 parallax-slow"
-            style={{ willChange: 'transform' }}
-          >
-            <img
-              src="/images/backgrounds/about-bg.jpg"
-              alt="Jesse A. Eisenbalm philosophy - Stay human in an AI world"
-              className="w-full h-full object-cover"
-              loading="lazy"
-              style={{ transformOrigin: 'center center' }}
-            />
-          </div>
-          <div className="absolute inset-0 bg-gradient-to-b from-black/80 via-black/70 to-black/80"></div>
-        </div>
+      <section id="philosophy" className="py-28 lg:py-36 px-6 relative overflow-hidden scroll-snap-section min-h-screen flex items-center bg-dusk">
+        <NightDesert className="absolute inset-0 w-full h-full" />
 
-        <div className="relative z-10 max-w-5xl mx-auto text-white">
-          <div className="text-center mb-16">
-            <p className="text-xs tracking-widest text-brand-cyan font-bold mb-4">PHILOSOPHY</p>
-            <h2 className="text-5xl md:text-6xl font-black mb-8 tracking-tight">The Human Ritual</h2>
+        <div className="relative z-10 max-w-6xl mx-auto text-cream w-full">
+          <div className="text-center mb-16 lg:mb-20">
+            <p className="je-eyebrow je-eyebrow--light mb-5">PHILOSOPHY</p>
+            <h2 className="text-6xl md:text-7xl">The Human Ritual</h2>
           </div>
 
-          <div className="grid md:grid-cols-3 gap-12 mb-16">
-            <div className="text-center">
-              <div className="text-6xl mb-4">🛑</div>
-              <h3 className="text-xl font-bold mb-3 tracking-wide">STOP</h3>
-              <p className="text-sm text-white/70 leading-relaxed">
+          <div className="grid md:grid-cols-3 gap-px bg-cream/15 border border-cream/15 mb-20">
+            <div className="text-center px-8 py-12 bg-[#151228]/80 backdrop-blur-sm">
+              <HexBadge className="text-honey mb-6">
+                <Octagon size={22} strokeWidth={1.4} aria-hidden="true" />
+              </HexBadge>
+              <h3 className="font-mono text-xl font-bold mb-4 tracking-[0.3em]">STOP</h3>
+              <p className="text-sm text-cream/75 leading-relaxed max-w-xs mx-auto">
                 Close the tab. Put down the phone. Your Slack messages will survive without you for ten seconds. Probably.
               </p>
             </div>
 
-            <div className="text-center">
-              <div className="text-6xl mb-4">🫁</div>
-              <h3 className="text-xl font-bold mb-3 tracking-wide">BREATHE</h3>
-              <p className="text-sm text-white/70 leading-relaxed">
+            <div className="text-center px-8 py-12 bg-[#151228]/80 backdrop-blur-sm">
+              <HexBadge className="text-honey mb-6">
+                <Wind size={22} strokeWidth={1.4} aria-hidden="true" />
+              </HexBadge>
+              <h3 className="font-mono text-xl font-bold mb-4 tracking-[0.3em]">BREATHE</h3>
+              <p className="text-sm text-cream/75 leading-relaxed max-w-xs mx-auto">
                 Inhale. Exhale. Feel your heart rate drop from "quarterly review" to "merely overwhelmed." Progress.
               </p>
             </div>
 
-            <div className="text-center">
-              <div className="flex justify-center mb-4">
-                <LipBalmIcon size={72} color="white" />
-              </div>
-              <h3 className="text-xl font-bold mb-3 tracking-wide">BALM</h3>
-              <p className="text-sm text-white/70 leading-relaxed">
+            <div className="text-center px-8 py-12 bg-[#151228]/80 backdrop-blur-sm">
+              <HexBadge className="text-honey mb-6">
+                <LipBalmIcon size={30} color="white" />
+              </HexBadge>
+              <h3 className="font-mono text-xl font-bold mb-4 tracking-[0.3em]">BALM</h3>
+              <p className="text-sm text-cream/75 leading-relaxed max-w-xs mx-auto">
                 Apply with the gravitas of a scientific procedure. This isn't a filter. It's a diagnosis. And also lip balm.
               </p>
             </div>
           </div>
 
-          <div className="max-w-3xl mx-auto text-center">
-            <div className="border-t border-white/20 pt-8">
-              <div className="flex justify-center mb-6">
-                <LipBalmIcon size={48} color="white" className="opacity-60" />
-              </div>
-              <p className="text-2xl font-normal italic text-white/90 leading-relaxed font-display">
-                "We aren't selling chapstick. We're selling relief."
-              </p>
-              <p className="text-sm text-white/40 mt-4 tracking-wide">(An AI wrote this line. We kept it because it was right.)</p>
+          <div className="max-w-5xl mx-auto text-center">
+            <div className="flex justify-center mb-8">
+              <LipBalmIcon size={48} color="white" className="opacity-70" />
             </div>
+            <p className="text-3xl md:text-4xl lg:text-5xl font-normal italic text-cream leading-tight font-display">
+              "We aren't selling chapstick. We're selling relief."
+            </p>
+            <p className="font-mono text-xs text-cream/50 mt-8 tracking-wide">(An AI wrote this line. We kept it because it was right.)</p>
           </div>
         </div>
       </section>
@@ -1359,7 +1356,7 @@ export default function EisenbalmShop() {
       )}
 
       {/* Footer */}
-      <footer id="contact" className="bg-black text-white py-16 px-6" role="contentinfo">
+      <footer id="contact" className="bg-ink text-cream py-16 px-6" role="contentinfo">
         <div className="max-w-7xl mx-auto">
           <div className="grid md:grid-cols-3 gap-12 mb-12">
             <div>

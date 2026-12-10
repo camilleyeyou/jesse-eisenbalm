@@ -8,8 +8,17 @@ module.exports = {
       fontFamily: {
         sans: ['Work Sans', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'sans-serif'],
         display: ['DM Serif Display', 'serif'],
+        mono: ['Space Mono', 'ui-monospace', 'SFMono-Regular', 'Menlo', 'monospace'],
       },
       colors: {
+        cream: '#F3ECE0',
+        paper: '#FBF8F2',
+        ink: '#15120E',
+        honey: '#C98A2B',
+        'honey-deep': '#8A5A12',
+        sand: '#E6CFA8',
+        terracotta: '#B5532D',
+        dusk: '#221E3D',
         brand: {
           beige: '#EDE6DF',
           cyan: '#00BCD4',
