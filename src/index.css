@@ -34,6 +34,73 @@ h1, h2, h3, h4, h5, h6 {
   font-family: 'Work Sans', sans-serif;
 }
 
+/* Editorial serif for page and section headings on every page.
+   DM Serif Display ships one weight, so bold utilities are neutralised. */
+h1, h2 {
+  font-family: 'DM Serif Display', Georgia, serif;
+  letter-spacing: -0.01em;
+}
+h1.font-black, h1.font-bold, h1.font-semibold, h1.font-light,
+h2.font-black, h2.font-bold, h2.font-semibold, h2.font-light {
+  font-weight: 400;
+}
+h1.je-plain, h2.je-plain {
+  font-family: 'Work Sans', sans-serif;
+  letter-spacing: 0;
+}
+h2.je-label {
+  font-family: 'Space Mono', ui-monospace, monospace;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+::selection { background: #15120E; color: #F3ECE0; }
+
 .font-display {
   font-family: 'DM Serif Display', serif;
+}
+/* Homepage redesign helpers */
+.je-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-family: 'Space Mono', ui-monospace, monospace;
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.24em;
+  color: #15120E;
+}
+.je-eyebrow::before,
+.je-hex-dot {
+  content: '';
+  flex: none;
+  display: inline-block;
+  width: 0.55rem;
+  height: 0.62rem;
+  background: #00BCD4;
+  clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
+}
+.je-hex-dot { background: #C98A2B; }
+.je-eyebrow--light { color: #F3ECE0; }
+
+.je-btn { border-radius: 999px; font-family: 'Space Mono', ui-monospace, monospace; }
+.je-tube-shadow { filter: drop-shadow(0 34px 30px rgba(88, 52, 14, 0.38)); }
+
+@keyframes je-rise {
+  from { opacity: 0; transform: translateY(26px); }
+  to { opacity: 1; transform: none; }
+}
+.je-rise { animation: je-rise 0.9s cubic-bezier(0.16, 1, 0.3, 1) both; }
+
+@keyframes je-float {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-12px) rotate(-1.2deg); }
+}
+.je-float { animation: je-float 8s ease-in-out infinite; }
+
+@keyframes je-spin { to { transform: rotate(360deg); } }
+.je-sun-rays { animation: je-spin 120s linear infinite; transform-origin: center; }
+
+@media (prefers-reduced-motion: reduce) {
+  .je-rise, .je-float, .je-sun-rays { animation: none; }
 }
