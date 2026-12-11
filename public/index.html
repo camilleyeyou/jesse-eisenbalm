@@ -31,6 +31,18 @@
     <link rel="manifest" href="%PUBLIC_URL%/manifest.json" />
     <link rel="alternate" type="application/rss+xml" title="Jesse A. Eisenbalm Journal" href="/rss.xml" />
     <link rel="alternate" type="application/atom+xml" title="Jesse A. Eisenbalm Journal" href="/atom.xml" />
+    <!-- The build injects plain crawler-readable content into #root. Keep it in the
+         HTML but out of sight so it never flashes as unstyled text before React mounts. -->
+    <style>
+      #root > main[data-seo-fallback] {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+        white-space: nowrap;
+      }
+    </style>
   </head>
   <body>
     <noscript>

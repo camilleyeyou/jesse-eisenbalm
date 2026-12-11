@@ -106,7 +106,7 @@ function buildHtml(shell, post) {
   const publishedDate = new Date(datePublished).toLocaleDateString('en-US', {
     year: 'numeric', month: 'long', day: 'numeric'
   });
-  const articleBody = `<main>
+  const articleBody = `<main data-seo-fallback>
       <article>
         <nav aria-label="breadcrumb" style="padding:1rem 0;font-size:0.875rem;color:#6b7280">
           <a href="/" style="color:#6b7280">Home</a> &rsaquo;
@@ -285,7 +285,7 @@ function prerenderHomepage(shell) {
   html = html.replace('</head>', `${homeTags}\n  </head>`);
 
   // Inject body content into <div id="root"> for crawlers
-  const homeBody = `<main>
+  const homeBody = `<main data-seo-fallback>
       <h1>Premium Beeswax Lip Balm | Jesse A. Eisenbalm</h1>
       <p>Petrolatum-free barrier restoration for business professionals. Limited Edition Release 001. Hand numbered.</p>
       <p>$14.99 | 100% proceeds to charity</p>
@@ -320,7 +320,7 @@ function prerenderSecondaryPages(shell, posts) {
       path: 'about',
       title: 'About Jesse A. Eisenbalm | Our Story & Mission',
       description: 'Jesse A. Eisenbalm is a human-centered skincare brand. Premium beeswax lip balm for business professionals. 100% proceeds to charity.',
-      bodyContent: `<main>
+      bodyContent: `<main data-seo-fallback>
       <h1>About Jesse A. Eisenbalm</h1>
       <p>Jesse A. Eisenbalm is a human-centered skincare brand offering premium beeswax lip balm for business professionals. 100% of proceeds go to charity.</p>
       <h2>Our Mission</h2>
@@ -360,7 +360,7 @@ function prerenderSecondaryPages(shell, posts) {
       path: 'blog',
       title: 'Journal | Jesse A. Eisenbalm',
       description: 'Thoughts on staying human in an increasingly automated world. Digital wellness, mindful skincare, and the philosophy behind Jesse A. Eisenbalm.',
-      bodyContent: `<main>
+      bodyContent: `<main data-seo-fallback>
       <h1>Journal — Jesse A. Eisenbalm</h1>
       <p>Thoughts on staying human in an increasingly automated world. Digital wellness, mindful skincare, and the philosophy behind Jesse A. Eisenbalm.</p>
       <ul>${blogListItems}</ul>
@@ -395,7 +395,7 @@ function prerenderSecondaryPages(shell, posts) {
       path: 'faq',
       title: 'FAQ - Jesse A. Eisenbalm | Frequently Asked Questions',
       description: 'Frequently asked questions about Jesse A. Eisenbalm premium beeswax lip balm. Learn about ingredients, shipping, pricing, and our charity mission.',
-      bodyContent: `<main>
+      bodyContent: `<main data-seo-fallback>
       <h1>Frequently Asked Questions</h1>
       <h2>How can lip balm help with digital fatigue?</h2>
       <p>Jesse A. Eisenbalm is designed as a neurocosmetic ritual for business professionals experiencing digital fatigue. The 'Stop. Breathe. Balm.' practice serves as a cognitive reset tool — a tactile interruption that helps manage decision fatigue caused by extended screen time.</p>
@@ -430,7 +430,7 @@ function prerenderSecondaryPages(shell, posts) {
       path: 'privacy-policy',
       title: 'Privacy Policy | Jesse A. Eisenbalm',
       description: 'Privacy policy for Jesse A. Eisenbalm. Learn how we collect, use, and protect your personal information.',
-      bodyContent: `<main>
+      bodyContent: `<main data-seo-fallback>
       <h1>Privacy Policy — Jesse A. Eisenbalm</h1>
       <p>Last updated: 2026. This Privacy Policy describes how Jesse A. Eisenbalm collects, uses, and protects your personal information when you visit our website or make a purchase.</p>
       <h2>Information We Collect</h2>
