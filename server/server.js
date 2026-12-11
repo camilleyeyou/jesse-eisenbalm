@@ -233,29 +233,56 @@ app.get('/', (req, res) => {
   });
 });
 
+// Server-side product catalog: the only source of truth for what gets charged.
+// Keys match the product ids used by the storefront. Amounts are in cents.
+const PRODUCT_CATALOG = {
+  1: {
+    name: 'JESSE A. EISENBALM',
+    description: 'Limited Edition. Release 001. Hand numbered. Clinically formulated for Hyper-Arid Social Desiccation.',
+    unitAmount: 1499,
+  },
+};
+const MAX_QUANTITY_PER_ITEM = 50;
+
 // Real Stripe Checkout Session
 app.post('/create-checkout-session', async (req, res) => {
   try {
     const { items } = req.body;
-    
+
     console.log('📦 Order received:', items);
-    
+
     const frontendUrl = process.env.CLIENT_URL || 'http://localhost:3000';
-    
-   const lineItems = items.map(item => ({
-    price_data: {
-      currency: 'usd',
-      product_data: {
-        name: item.name,
-        description: item.description || 'Premium organic lip balm',
-        // Only include images if they're full URLs (start with http:// or https://)
-        images: item.image && item.image.startsWith('http') ? [item.image] : [],
+
+    if (!Array.isArray(items) || items.length === 0) {
+      return res.status(400).json({ error: 'Cart is empty' });
+    }
+
+    // Prices and names come from the server catalog, never from the browser.
+    const orderItems = [];
+    for (const item of items) {
+      const product = PRODUCT_CATALOG[item?.id];
+      const quantity = Number(item?.quantity);
+      if (!product) {
+        return res.status(400).json({ error: 'Unknown product' });
+      }
+      if (!Number.isInteger(quantity) || quantity < 1 || quantity > MAX_QUANTITY_PER_ITEM) {
+        return res.status(400).json({ error: 'Invalid quantity' });
+      }
+      orderItems.push({ ...product, quantity });
+    }
+
+    const lineItems = orderItems.map(item => ({
+      price_data: {
+        currency: 'usd',
+        product_data: {
+          name: item.name,
+          description: item.description,
+        },
+        unit_amount: item.unitAmount,
       },
-      unit_amount: Math.round(item.price * 100),
-    },
-    quantity: item.quantity,
-}));
-    
+      quantity: item.quantity,
+    }));
+
     const session = await stripe.checkout.sessions.create({
       payment_method_types: ['card'],
       line_items: lineItems,
@@ -270,10 +297,10 @@ app.post('/create-checkout-session', async (req, res) => {
         enabled: true,
       },
       metadata: {
-        orderDetails: JSON.stringify(items.map(item => ({
+        orderDetails: JSON.stringify(orderItems.map(item => ({
           name: item.name,
           quantity: item.quantity,
-          price: item.price
+          price: item.unitAmount / 100
         })))
       }
     });

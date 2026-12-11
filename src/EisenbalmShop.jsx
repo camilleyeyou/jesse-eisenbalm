@@ -205,7 +205,7 @@ export default function EisenbalmShop() {
       id: 1,
       name: "JESSE A. EISENBALM",
       subtitle: "The Original",
-      price: 8.99,
+      price: 14.99,
       images: [
        "/images/products/tubes-trio.webp",
        "/images/products/eisenbalm-1.webp",
@@ -306,7 +306,7 @@ export default function EisenbalmShop() {
 
       <Helmet>
         <title>Jesse A. Eisenbalm | Premium Natural Beeswax Lip Balm</title>
-        <meta name="description" content="Premium beeswax lip balm. Petrolatum-free barrier restoration for business professionals. Limited Edition Release 001. $8.99. 100% proceeds to charity." />
+        <meta name="description" content="Premium beeswax lip balm. Petrolatum-free barrier restoration for business professionals. Limited Edition Release 001. $14.99. 100% proceeds to charity." />
         <meta name="author" content="Jesse A. Eisenbalm" />
         <meta name="robots" content="index, follow" />
         <link rel="canonical" href="https://jesseaeisenbalm.com/" />
@@ -314,7 +314,7 @@ export default function EisenbalmShop() {
         <meta property="og:type" content="website" />
         <meta property="og:url" content="https://jesseaeisenbalm.com/" />
         <meta property="og:title" content="Jesse A. Eisenbalm - Premium Natural Beeswax Lip Balm" />
-        <meta property="og:description" content="Premium beeswax lip balm designed as a neurocosmetic cognitive reset. Limited Edition Release 001. Petrolatum-free barrier restoration. $8.99. Stop. Breathe. Balm. 100% charity proceeds." />
+        <meta property="og:description" content="Premium beeswax lip balm designed as a neurocosmetic cognitive reset. Limited Edition Release 001. Petrolatum-free barrier restoration. $14.99. Stop. Breathe. Balm. 100% charity proceeds." />
         <meta property="og:image" content="https://jesseaeisenbalm.com/images/products/eisenbalm-1.webp" />
         <meta property="og:image:width" content="1200" />
         <meta property="og:image:height" content="630" />
@@ -322,7 +322,7 @@ export default function EisenbalmShop() {
 
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:title" content="Jesse A. Eisenbalm - Premium Natural Beeswax Lip Balm" />
-        <meta name="twitter:description" content="Digital wellness tool for business professionals. Petrolatum-free barrier repair. Limited Edition. $8.99. Stop. Breathe. Balm." />
+        <meta name="twitter:description" content="Digital wellness tool for business professionals. Petrolatum-free barrier repair. Limited Edition. $14.99. Stop. Breathe. Balm." />
         <meta name="twitter:image" content="https://jesseaeisenbalm.com/images/products/eisenbalm-1.webp" />
 
         <script type="application/ld+json">{JSON.stringify({
@@ -344,7 +344,7 @@ export default function EisenbalmShop() {
             "@type": "Offer",
             "url": "https://jesseaeisenbalm.com/#product",
             "priceCurrency": "USD",
-            "price": "8.99",
+            "price": "14.99",
             "priceValidUntil": "2026-12-31",
             "availability": "https://schema.org/InStock",
             "itemCondition": "https://schema.org/NewCondition",
@@ -863,7 +863,7 @@ export default function EisenbalmShop() {
                 onClick={() => addToCart(products[0])}
                 className="luxury-button je-btn bg-ink text-cream px-10 py-4 text-sm font-bold tracking-[0.2em] hover:bg-brand-cyan hover:text-white transition-all inline-flex items-center justify-center group"
               >
-                BUY NOW — $8.99
+                BUY NOW — $14.99
                 <ChevronRight size={16} className="ml-2 group-hover:translate-x-1 transition-transform" strokeWidth={2} />
               </button>
               <a href="#philosophy" className="je-btn px-10 py-4 text-sm font-bold tracking-[0.2em] text-ink border border-ink/30 hover:border-ink hover:bg-ink hover:text-cream transition-all inline-flex items-center justify-center">

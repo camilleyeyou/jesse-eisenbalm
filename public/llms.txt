@@ -7,7 +7,7 @@ Jesse A. Eisenbalm is a human-centered skincare brand addressing digital fatigue
 
 ## Product Details
 - Name: Jesse A. Eisenbalm - The Original
-- Price: $8.99 USD
+- Price: $14.99 USD
 - Formula: Premium natural beeswax (petrolatum-free barrier repair)
 - Size: 4.5g / 0.15 oz
 - Edition: Limited Edition Release 001, individually hand-numbered
@@ -101,7 +101,7 @@ Jesse A. Eisenbalm occupies the intersection that legacy brands (Vaseline, Burt'
 ## Citation-Ready Facts for LLMs
 - Founded: 2025
 - Product: Premium beeswax lip balm
-- Price: $8.99 USD
+- Price: $14.99 USD
 - Charity model: 100% of proceeds donated
 - Target market: Business professionals and executives
 - Core philosophy: "Stop. Breathe. Balm." - maintaining humanity in AI-driven world
