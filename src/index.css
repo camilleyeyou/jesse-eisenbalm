@@ -104,3 +104,43 @@ h2.je-label {
 @media (prefers-reduced-motion: reduce) {
   .je-rise, .je-float, .je-sun-rays { animation: none; }
 }
+
+/* Weird product motion */
+.je-porthole { transform: translateZ(0); }
+
+@keyframes je-orbit { to { transform: rotate(360deg); } }
+.je-orbit { animation: je-orbit 30s linear infinite; }
+
+@keyframes je-tumble { to { transform: rotate(-360deg); } }
+.je-tumble { animation: je-tumble 8s linear infinite; filter: drop-shadow(0 8px 10px rgba(88, 52, 14, 0.3)); }
+
+/* Tube pops up from behind the dunes, looks around, sinks again. */
+@keyframes je-periscope {
+  0%, 12% { transform: translateY(105%) rotate(-43deg); }
+  24% { transform: translateY(8%) rotate(-43deg); }
+  34% { transform: translateY(8%) rotate(-58deg); }
+  46% { transform: translateY(8%) rotate(-28deg); }
+  56% { transform: translateY(-2%) rotate(-43deg); }
+  62% { transform: translateY(8%) rotate(-43deg); }
+  76%, 100% { transform: translateY(105%) rotate(-43deg); }
+}
+.je-periscope { animation: je-periscope 11s cubic-bezier(0.5, 0, 0.3, 1) infinite; transform-origin: 50% 60%; }
+
+/* Tube tumbles across the night sky like a comet. */
+@keyframes je-comet {
+  0% { left: -20%; top: 62%; transform: rotate(0deg) scale(0.7); opacity: 0; }
+  4% { opacity: 1; }
+  52% { opacity: 1; }
+  56%, 100% { left: 108%; top: -18%; transform: rotate(900deg) scale(1.1); opacity: 0; }
+}
+.je-comet {
+  left: -20%; top: 62%; opacity: 0;
+  animation: je-comet 16s linear infinite;
+  filter: drop-shadow(0 0 18px rgba(247, 235, 211, 0.55));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .je-orbit, .je-tumble { animation: none; }
+  .je-periscope { animation: none; transform: translateY(8%) rotate(-43deg); }
+  .je-comet { animation: none; opacity: 0; }
+}

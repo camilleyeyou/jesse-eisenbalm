@@ -850,23 +850,60 @@ export default function EisenbalmShop() {
           <div className="lg:col-span-5 relative">
             <div className="je-rise relative mx-auto w-full max-w-[400px] lg:max-w-[540px] aspect-square" style={{ animationDelay: '0.25s' }}>
               <div className="absolute inset-[9%]" aria-hidden="true">
-                <div className="absolute inset-0 rounded-full bg-gradient-to-br from-[#F8D08A] via-[#EC9F52] to-[#C8622F]"></div>
+                <div className="je-porthole absolute inset-0 rounded-full overflow-hidden bg-gradient-to-br from-[#F8D08A] via-[#EC9F52] to-[#C8622F]">
+                  <video
+                    autoPlay
+                    loop
+                    muted
+                    playsInline
+                    preload="metadata"
+                    poster="/images/hero-poster.jpg"
+                    className="absolute inset-0 w-full h-full object-cover"
+                    style={{ objectPosition: '66% 50%' }}
+                  >
+                    <source src="/videos/hero-background.mp4" type="video/mp4" />
+                  </video>
+                  <div className="absolute inset-0 rounded-full shadow-[inset_0_0_60px_rgba(200,98,47,0.55)]"></div>
+                </div>
                 <svg viewBox="0 0 200 200" className="je-sun-rays absolute -inset-[13%] w-[126%] h-[126%] text-terracotta/50">
                   <circle cx="100" cy="100" r="98" fill="none" stroke="currentColor" strokeWidth="0.7" strokeDasharray="1 6" />
                   <circle cx="100" cy="100" r="89" fill="none" stroke="currentColor" strokeWidth="0.5" strokeDasharray="8 10" />
                 </svg>
               </div>
 
-              <Honeycomb cols={3} rows={3} r={26} filled={[0, 4]} strokeWidth={1.5} className="absolute -bottom-8 -left-6 w-28 lg:w-36 text-honey-deep" />
+              <Honeycomb cols={3} rows={3} r={26} filled={[0, 4]} strokeWidth={1.5} className="absolute -top-4 -right-4 w-24 lg:w-32 text-honey-deep" />
 
-              <div className="absolute inset-0 scale-[1.12]">
+              {/* Mini tubes in orbit around the porthole */}
+              {[
+                { duration: '26s', delay: '-4s', size: 'w-[18%]', reverse: false },
+                { duration: '38s', delay: '-19s', size: 'w-[14%]', reverse: true },
+                { duration: '31s', delay: '-11s', size: 'w-[10%]', reverse: false },
+              ].map((orbit, idx) => (
+                <div
+                  key={idx}
+                  className="je-orbit absolute inset-[-3%] pointer-events-none"
+                  style={{ animationDuration: orbit.duration, animationDelay: orbit.delay, animationDirection: orbit.reverse ? 'reverse' : 'normal' }}
+                  aria-hidden="true"
+                >
+                  <img
+                    src="/images/products/tube-cutout.webp"
+                    alt=""
+                    width={1100}
+                    height={1199}
+                    className={`je-tumble absolute left-1/2 top-0 -ml-[6%] -mt-[6%] ${orbit.size}`}
+                    style={{ animationDuration: `${7 + idx * 3}s` }}
+                  />
+                </div>
+              ))}
+
+              <div className="absolute left-[-14%] bottom-[-16%] w-[74%]">
                 <img
                   src="/images/products/tube-cutout.webp"
                   alt="Jesse A. Eisenbalm premium beeswax lip balm tube - Limited Edition Release 001"
                   width={1100}
                   height={1199}
                   fetchPriority="high"
-                  className="je-float je-tube-shadow w-full h-full object-contain"
+                  className="je-float je-tube-shadow w-full h-auto"
                 />
               </div>
 
@@ -1102,6 +1139,15 @@ export default function EisenbalmShop() {
 
       {/* Newsletter Section */}
       <section className="relative pt-24 lg:pt-32 pb-40 lg:pb-48 px-6 bg-sand scroll-snap-section scroll-reveal overflow-hidden">
+        <img
+          src="/images/products/tube-cutout.webp"
+          alt=""
+          aria-hidden="true"
+          width={1100}
+          height={1199}
+          loading="lazy"
+          className="je-periscope pointer-events-none absolute bottom-0 right-[6%] lg:right-[12%] w-36 lg:w-52"
+        />
         <DuneEdge className="pointer-events-none absolute bottom-0 left-0 w-full h-24 lg:h-32 text-[#D9B37E]" />
         <div className="relative max-w-4xl mx-auto text-center">
           <div className="mb-10">
@@ -1217,6 +1263,15 @@ export default function EisenbalmShop() {
       {/* Philosophy Section */}
       <section id="philosophy" className="py-28 lg:py-36 px-6 relative overflow-hidden scroll-snap-section min-h-screen flex items-center bg-dusk">
         <NightDesert className="absolute inset-0 w-full h-full" />
+        <img
+          src="/images/products/tube-cutout.webp"
+          alt=""
+          aria-hidden="true"
+          width={1100}
+          height={1199}
+          loading="lazy"
+          className="je-comet pointer-events-none absolute w-24 lg:w-36"
+        />
 
         <div className="relative z-10 max-w-6xl mx-auto text-cream w-full">
           <div className="text-center mb-16 lg:mb-20">
