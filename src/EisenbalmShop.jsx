@@ -834,10 +834,10 @@ export default function EisenbalmShop() {
         <Honeycomb cols={7} rows={6} r={44} className="pointer-events-none absolute -left-28 -bottom-32 w-[620px] text-ink/[0.07]" />
 
         <div className="relative max-w-7xl mx-auto px-6 lg:px-12 grid lg:grid-cols-12 gap-10 lg:gap-8 items-center lg:min-h-[calc(100vh-5rem)] pt-14 pb-20 lg:py-12">
-          <div className="lg:col-span-7 relative z-10">
-            <h1 className="je-rise text-[clamp(3.1rem,7vw,6.75rem)] leading-[0.95] text-ink mb-8">
+          <div className="lg:col-span-6 relative z-10">
+            <h1 className="je-rise text-[clamp(2.9rem,6vw,5.75rem)] leading-[0.95] text-ink mb-8">
               Are These<br />
-              <span className="italic">My Real Lips?</span>
+              <span className="italic whitespace-nowrap">My Real Lips?</span>
             </h1>
 
             <h2 className="je-plain je-rise text-xl md:text-2xl text-ink/80 mb-7 font-medium tracking-tight leading-tight" style={{ animationDelay: '0.1s' }}>
@@ -872,9 +872,9 @@ export default function EisenbalmShop() {
             </div>
           </div>
 
-          <div className="lg:col-span-5 relative">
-            <div className="je-rise relative mx-auto w-full max-w-[400px] lg:max-w-[540px] aspect-square" style={{ animationDelay: '0.25s' }}>
-              <div className="absolute inset-[9%]" aria-hidden="true">
+          <div className="lg:col-span-6 relative">
+            <div className="je-rise relative mx-auto w-full max-w-[460px] lg:max-w-[620px] aspect-square" style={{ animationDelay: '0.25s' }}>
+              <div className="absolute inset-[3%]" aria-hidden="true">
                 <div className="je-porthole absolute inset-0 rounded-full overflow-hidden bg-gradient-to-br from-[#F8D08A] via-[#EC9F52] to-[#C8622F]">
                   <video
                     autoPlay
@@ -906,7 +906,7 @@ export default function EisenbalmShop() {
               ].map((orbit, idx) => (
                 <div
                   key={idx}
-                  className="je-orbit absolute inset-[-3%] pointer-events-none"
+                  className="je-orbit absolute inset-[-7%] pointer-events-none"
                   style={{ animationDuration: orbit.duration, animationDelay: orbit.delay, animationDirection: orbit.reverse ? 'reverse' : 'normal' }}
                   aria-hidden="true"
                 >
@@ -921,7 +921,7 @@ export default function EisenbalmShop() {
                 </div>
               ))}
 
-              <div className="je-spin-hover absolute left-[-14%] bottom-[-16%] w-[74%]">
+              <div className="je-spin-hover absolute left-[-5%] lg:left-[-12%] bottom-[-14%] w-[62%] lg:w-[64%]">
                 <img
                   src="/images/products/tube-cutout.webp"
                   alt="Jesse A. Eisenbalm premium beeswax lip balm tube - Limited Edition Release 001"
