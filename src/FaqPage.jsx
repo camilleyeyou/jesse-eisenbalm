@@ -30,7 +30,7 @@ const faqData = [
   },
   {
     question: "How much does it cost and where do proceeds go?",
-    answer: "Each tube is $8.99 USD with free shipping. 100% of proceeds go to charity. We believe premium lip care should do good in the world while keeping you human. By removing profit incentives, every formulation decision prioritizes your lip health over margins."
+    answer: "Each tube is $14.99 USD with free shipping. 100% of proceeds go to charity. We believe premium lip care should do good in the world while keeping you human. By removing profit incentives, every formulation decision prioritizes your lip health over margins."
   },
   {
     question: "What does 'Limited Edition Release 001' mean?",

@@ -202,8 +202,8 @@ async function main() {
 function prerenderHomepage(shell) {
   console.log('🏠 Pre-rendering homepage with SEO metadata...');
 
-  const title = 'Jesse A. Eisenbalm | Premium Beeswax Lip Balm — $8.99 | 100% Charity';
-  const description = 'Premium beeswax lip balm. Petrolatum-free barrier restoration for business professionals. Limited Edition Release 001. $8.99. 100% proceeds to charity.';
+  const title = 'Jesse A. Eisenbalm | Premium Beeswax Lip Balm — $14.99 | 100% Charity';
+  const description = 'Premium beeswax lip balm. Petrolatum-free barrier restoration for business professionals. Limited Edition Release 001. $14.99. 100% proceeds to charity.';
   const canonical = `${SITE_URL}/`;
   const image = `${SITE_URL}/images/products/eisenbalm-1.webp`;
 
@@ -223,7 +223,7 @@ function prerenderHomepage(shell) {
       '@type': 'Offer',
       'url': `${SITE_URL}/`,
       'priceCurrency': 'USD',
-      'price': '8.99',
+      'price': '14.99',
       'availability': 'https://schema.org/InStock',
       'itemCondition': 'https://schema.org/NewCondition'
     }
@@ -288,7 +288,7 @@ function prerenderHomepage(shell) {
   const homeBody = `<main>
       <h1>Premium Beeswax Lip Balm | Jesse A. Eisenbalm</h1>
       <p>Petrolatum-free barrier restoration for business professionals. Limited Edition Release 001. Hand numbered.</p>
-      <p>$8.99 | 100% proceeds to charity</p>
+      <p>$14.99 | 100% proceeds to charity</p>
       <h2>What Sets Us Apart</h2>
       <ul>
         <li><strong>Premium Beeswax Formula</strong> — Natural beeswax forms a bio-compatible barrier that prevents transepidermal water loss (TEWL). No synthetic fragrances, parabens, or petroleum derivatives.</li>
@@ -326,7 +326,7 @@ function prerenderSecondaryPages(shell, posts) {
       <h2>Our Mission</h2>
       <p>We believe in staying human in an increasingly automated world. Our lip balm is designed as a mindful ritual — a tactile pause in the digital workday.</p>
       <h2>The Product</h2>
-      <p>Premium natural beeswax formula. Petrolatum-free barrier restoration. Limited Edition Release 001. Hand numbered. $8.99 with free shipping.</p>
+      <p>Premium natural beeswax formula. Petrolatum-free barrier restoration. Limited Edition Release 001. Hand numbered. $14.99 with free shipping.</p>
       <h2>Stop. Breathe. Balm.</h2>
       <p>A three-word cognitive reset for the modern professional. Break continuous partial attention, reduce cognitive load, and reconnect with the non-digital world.</p>
       <p><a href="/">Shop Now</a> | <a href="/blog">Read Our Journal</a> | <a href="/faq">FAQ</a></p>
@@ -406,7 +406,7 @@ function prerenderSecondaryPages(shell, posts) {
       <h2>What is Jesse A. Eisenbalm made of?</h2>
       <p>Premium natural beeswax formula designed for all-day barrier restoration. Petrolatum-free, free from synthetic fragrances, parabens, and petroleum derivatives.</p>
       <h2>How much does it cost and where do proceeds go?</h2>
-      <p>Each tube is $8.99 USD with free shipping. 100% of proceeds go to charity.</p>
+      <p>Each tube is $14.99 USD with free shipping. 100% of proceeds go to charity.</p>
       <h2>Is shipping free?</h2>
       <p>Yes, shipping is free on all orders. We ship to the US, Canada, UK, Australia, Germany, France, Italy, Spain, Netherlands, and Belgium.</p>
       <h2>Is Jesse A. Eisenbalm cruelty-free?</h2>
