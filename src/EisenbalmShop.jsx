@@ -76,6 +76,21 @@ export default function EisenbalmShop() {
   }, [verifyPayment]);
 
 
+  // Start section animations only once the section is on screen, so they are seen from the beginning.
+  useEffect(() => {
+    const targets = document.querySelectorAll('[data-je-live]');
+    if (!('IntersectionObserver' in window)) {
+      targets.forEach((el) => el.classList.add('je-live'));
+      return undefined;
+    }
+    const observer = new IntersectionObserver(
+      (entries) => entries.forEach((entry) => entry.target.classList.toggle('je-live', entry.isIntersecting)),
+      { threshold: 0.2 }
+    );
+    targets.forEach((el) => observer.observe(el));
+    return () => observer.disconnect();
+  }, []);
+
   useEffect(() => {
     const html = document.documentElement;
     html.classList.add('js-reveal');
@@ -86,6 +101,8 @@ export default function EisenbalmShop() {
     const scaleEl = document.querySelector('.scale-on-scroll');
     const parallaxEl = document.querySelector('.parallax-slow');
     const parallaxImg = parallaxEl?.querySelector('img');
+    const ghostTube = document.querySelector('.je-scroll-tube');
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     const handleScroll = () => {
       const y = window.scrollY;
@@ -96,6 +113,14 @@ export default function EisenbalmShop() {
       const scrolled = windowHeight > 0 ? (y / windowHeight) * 100 : 0;
       const progressBar = document.getElementById('scroll-progress');
       if (progressBar) progressBar.style.width = `${scrolled}%`;
+
+      // Giant tube that tumbles across its section as the page scrolls
+      if (ghostTube && !reduceMotion) {
+        const rect = ghostTube.parentElement.getBoundingClientRect();
+        const vh = window.innerHeight;
+        const p = Math.min(1, Math.max(0, (vh - rect.top) / (vh + rect.height)));
+        ghostTube.style.transform = `translate(${(-p * 78).toFixed(1)}vw, ${(p * 55).toFixed(1)}%) rotate(${(p * 640).toFixed(0)}deg)`;
+      }
 
       // Scale-on-scroll (product image)
       if (scaleEl) {
@@ -809,10 +834,10 @@ export default function EisenbalmShop() {
         <Honeycomb cols={7} rows={6} r={44} className="pointer-events-none absolute -left-28 -bottom-32 w-[620px] text-ink/[0.07]" />
 
         <div className="relative max-w-7xl mx-auto px-6 lg:px-12 grid lg:grid-cols-12 gap-10 lg:gap-8 items-center lg:min-h-[calc(100vh-5rem)] pt-14 pb-20 lg:py-12">
-          <div className="lg:col-span-7 relative z-10">
-            <h1 className="je-rise text-[clamp(3.1rem,7vw,6.75rem)] leading-[0.95] text-ink mb-8">
+          <div className="lg:col-span-6 relative z-10">
+            <h1 className="je-rise text-[clamp(2.9rem,6vw,5.75rem)] leading-[0.95] text-ink mb-8">
               Are These<br />
-              <span className="italic">My Real Lips?</span>
+              <span className="italic whitespace-nowrap">My Real Lips?</span>
             </h1>
 
             <h2 className="je-plain je-rise text-xl md:text-2xl text-ink/80 mb-7 font-medium tracking-tight leading-tight" style={{ animationDelay: '0.1s' }}>
@@ -847,9 +872,9 @@ export default function EisenbalmShop() {
             </div>
           </div>
 
-          <div className="lg:col-span-5 relative">
-            <div className="je-rise relative mx-auto w-full max-w-[400px] lg:max-w-[540px] aspect-square" style={{ animationDelay: '0.25s' }}>
-              <div className="absolute inset-[9%]" aria-hidden="true">
+          <div className="lg:col-span-6 relative">
+            <div className="je-rise relative mx-auto w-full max-w-[460px] lg:max-w-[620px] aspect-square" style={{ animationDelay: '0.25s' }}>
+              <div className="absolute inset-[3%]" aria-hidden="true">
                 <div className="je-porthole absolute inset-0 rounded-full overflow-hidden bg-gradient-to-br from-[#F8D08A] via-[#EC9F52] to-[#C8622F]">
                   <video
                     autoPlay
@@ -881,7 +906,7 @@ export default function EisenbalmShop() {
               ].map((orbit, idx) => (
                 <div
                   key={idx}
-                  className="je-orbit absolute inset-[-3%] pointer-events-none"
+                  className="je-orbit absolute inset-[-7%] pointer-events-none"
                   style={{ animationDuration: orbit.duration, animationDelay: orbit.delay, animationDirection: orbit.reverse ? 'reverse' : 'normal' }}
                   aria-hidden="true"
                 >
@@ -896,7 +921,7 @@ export default function EisenbalmShop() {
                 </div>
               ))}
 
-              <div className="absolute left-[-14%] bottom-[-16%] w-[74%]">
+              <div className="je-spin-hover absolute left-[-5%] lg:left-[-12%] bottom-[-14%] w-[62%] lg:w-[64%]">
                 <img
                   src="/images/products/tube-cutout.webp"
                   alt="Jesse A. Eisenbalm premium beeswax lip balm tube - Limited Edition Release 001"
@@ -996,6 +1021,24 @@ export default function EisenbalmShop() {
         </div>
       </section>
 
+      {/* Rolling tube conveyor */}
+      <div className="je-conveyor bg-paper" aria-hidden="true">
+        <div className="je-conveyor-track">
+          {Array.from({ length: 16 }).map((_, i) => (
+            <img
+              key={i}
+              src="/images/products/tube-cutout.webp"
+              alt=""
+              width={1100}
+              height={1199}
+              loading="lazy"
+              className="je-roll"
+              style={{ animationDelay: `${-(i % 8) * 0.45}s` }}
+            />
+          ))}
+        </div>
+      </div>
+
       {/* From the Journal Section */}
       <section id="journal" className="py-24 lg:py-32 px-6 bg-cream scroll-snap-section scroll-reveal">
         <div className="max-w-7xl mx-auto">
@@ -1092,6 +1135,15 @@ export default function EisenbalmShop() {
       {/* Product Benefits Section */}
       <section className="relative py-24 lg:py-32 px-6 bg-ink text-cream scroll-snap-section scroll-reveal overflow-hidden">
         <Honeycomb cols={6} rows={5} r={46} className="pointer-events-none absolute -right-24 -top-24 w-[560px] text-cream/[0.06]" />
+        <img
+          src="/images/products/tube-cutout.webp"
+          alt=""
+          aria-hidden="true"
+          width={1100}
+          height={1199}
+          loading="lazy"
+          className="je-scroll-tube pointer-events-none absolute right-[-6%] top-[2%] w-[58vw] max-w-[520px] opacity-30 lg:opacity-40"
+        />
         <div className="relative max-w-6xl mx-auto">
           <div className="text-center mb-16 lg:mb-20">
             <p className="je-eyebrow je-eyebrow--light mb-5">WHY JESSE A. EISENBALM</p>
@@ -1138,7 +1190,7 @@ export default function EisenbalmShop() {
       </section>
 
       {/* Newsletter Section */}
-      <section className="relative pt-24 lg:pt-32 pb-40 lg:pb-48 px-6 bg-sand scroll-snap-section scroll-reveal overflow-hidden">
+      <section data-je-live className="relative pt-24 lg:pt-32 pb-40 lg:pb-48 px-6 bg-sand scroll-snap-section scroll-reveal overflow-hidden">
         <img
           src="/images/products/tube-cutout.webp"
           alt=""
@@ -1146,7 +1198,16 @@ export default function EisenbalmShop() {
           width={1100}
           height={1199}
           loading="lazy"
-          className="je-periscope pointer-events-none absolute bottom-0 right-[6%] lg:right-[12%] w-36 lg:w-52"
+          className="je-periscope pointer-events-none absolute bottom-0 right-[4%] lg:right-[10%] w-44 lg:w-72"
+        />
+        <img
+          src="/images/products/tube-cutout.webp"
+          alt=""
+          aria-hidden="true"
+          width={1100}
+          height={1199}
+          loading="lazy"
+          className="je-periscope je-periscope--b pointer-events-none absolute bottom-0 left-[3%] lg:left-[9%] w-32 lg:w-52"
         />
         <DuneEdge className="pointer-events-none absolute bottom-0 left-0 w-full h-24 lg:h-32 text-[#D9B37E]" />
         <div className="relative max-w-4xl mx-auto text-center">
@@ -1261,7 +1322,7 @@ export default function EisenbalmShop() {
       </section>
 
       {/* Philosophy Section */}
-      <section id="philosophy" className="py-28 lg:py-36 px-6 relative overflow-hidden scroll-snap-section min-h-screen flex items-center bg-dusk">
+      <section id="philosophy" data-je-live className="py-28 lg:py-36 px-6 relative overflow-hidden scroll-snap-section min-h-screen flex items-center bg-dusk">
         <NightDesert className="absolute inset-0 w-full h-full" />
         <img
           src="/images/products/tube-cutout.webp"
@@ -1270,7 +1331,16 @@ export default function EisenbalmShop() {
           width={1100}
           height={1199}
           loading="lazy"
-          className="je-comet pointer-events-none absolute w-24 lg:w-36"
+          className="je-comet pointer-events-none absolute w-28 lg:w-48"
+        />
+        <img
+          src="/images/products/tube-cutout.webp"
+          alt=""
+          aria-hidden="true"
+          width={1100}
+          height={1199}
+          loading="lazy"
+          className="je-comet je-comet--b pointer-events-none absolute w-20 lg:w-32"
         />
 
         <div className="relative z-10 max-w-6xl mx-auto text-cream w-full">
